@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Provider Finder — Filter Landing Page</title>
+<style>
+:root {
+  font-family: Inter, system-ui, Arial;
+  --primary: #1e40af;
+  --shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+body {margin:0; background:#f9fafb; color:#111;}
+header {
+  background:linear-gradient(135deg,#1e3a8a,#2563eb);
+  color:#fff; padding:20px 40px;
+  display:flex; justify-content:space-between; align-items:center;
+  position:sticky; top:0; z-index:1000;
+}
+header h1 {margin:0; font-size:22px; font-weight:700;}
+nav a {color:#fff; margin-left:20px; text-decoration:none; font-weight:500;}
+.filter-bar {
+  background:#fff; padding:12px 20px; display:flex; gap:16px;
+  justify-content:center; flex-wrap:wrap; box-shadow:var(--shadow);
+  position:sticky; top:70px; z-index:999; align-items:center;
+}
+.dropdown {position:relative; display:inline-block;}
+.dropdown-toggle {
+  background:var(--primary); color:#fff; border:none;
+  padding:10px 14px; border-radius:8px; cursor:pointer; font-weight:600;
+}
+.dropdown-content {
+  display:none; position:absolute; top:100%; left:0;
+  background:#fff; min-width:220px; max-height:220px; overflow-y:auto;
+  box-shadow:0 6px 18px rgba(0,0,0,0.15); border-radius:8px; padding:10px;
+  z-index:9999;
+}
+.dropdown:hover .dropdown-content {display:block; animation:fadeIn .3s ease-in-out;}
+.dropdown-content label {display:block; font-size:14px; margin:6px 0;}
+.search-box {
+  display:flex; align-items:center; gap:6px;
+  background:#fff; border:1px solid #d1d5db; border-radius:8px; padding:6px 10px;
+}
+.search-box input {border:none; outline:none; font-size:14px;}
+.container {max-width:1200px; margin:30px auto; padding:0 20px;}
+.profile-card {
+  display:flex; gap:20px; background:#fff; border-radius:12px;
+  box-shadow:var(--shadow); margin-bottom:20px; overflow:hidden;
+  transform:translateY(10px); opacity:0; animation:slideUp .5s forwards;
+}
+.profile-card:hover {transform: scale(1.02); box-shadow: 0 8px 20px rgba(0,0,0,0.15); transition: 0.3s;}
+.profile-left {
+  width:220px; background:#f3f4f6; text-align:center; padding:20px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+}
+.profile-left img {
+  width:120px; height:120px; border-radius:8px; object-fit:cover; margin-bottom:10px;
+}
+.profile-left h3 {margin:6px 0; font-size:16px; color:#111;}
+.profile-left .specialty {
+  background:#facc15; padding:4px 8px; border-radius:6px;
+  font-size:13px; font-weight:600; margin-bottom:8px;
+}
+.rating {color:#f59e0b; font-size:14px;}
+.profile-right {flex:1; padding:20px;}
+.profile-right p {font-size:14px; color:#444; margin:0 0 12px;}
+.tags {font-size:13px; color:#222; margin-bottom:12px;}
+.tags span {
+  background:#e0e7ff; color:#1e3a8a;
+  padding:4px 8px; border-radius:6px; margin-right:6px; display:inline-block;
+}
+.actions button {
+  background:var(--primary); color:#fff; border:none;
+  padding:8px 14px; margin-right:10px; border-radius:6px; cursor:pointer;
+  font-weight:600; font-size:14px;
+}
+.actions button.secondary {
+  background:#f3f4f6; color:#111;
+}
+.no-results {padding:40px; text-align:center; color:#666;}
+.hidden {display:none;}
+@keyframes slideUp {to{opacity:1; transform:translateY(0);}}
+@keyframes fadeIn {from{opacity:0; transform:translateY(5px);} to{opacity:1; transform:translateY(0);}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Provider Finder</h1>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Providers</a>
+    <a href="#">Services</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+
+<div class="filter-bar">
+  <!-- Locations Dropdown -->
+  <div class="dropdown">
+    <div class="dropdown-toggle">In Office / Video Visit</div>
+    <div class="dropdown-content">
+      <label><input type="checkbox" name="location" value="Altamonte Springs"> Altamonte Springs</label>
+      <label><input type="checkbox" name="location" value="Bradenton"> Bradenton</label>
+      <label><input type="checkbox" name="location" value="Brandon"> Brandon</label>
+      <label><input type="checkbox" name="location" value="Clearwater"> Clearwater</label>
+      <label><input type="checkbox" name="location" value="Coral Gables"> Coral Gables</label>
+      <label><input type="checkbox" name="location" value="Crystal River"> Crystal River</label>
+      <label><input type="checkbox" name="location" value="Fort Lauderdale"> Fort Lauderdale</label>
+      <label><input type="checkbox" name="location" value="Fort Myers"> Fort Myers</label>
+      <label><input type="checkbox" name="location" value="Gainesville"> Gainesville</label>
+      <label><input type="checkbox" name="location" value="Haines City"> Haines City</label>
+      <label><input type="checkbox" name="location" value="Hallandale Beach"> Hallandale Beach</label>
+      <label><input type="checkbox" name="location" value="Jacksonville - Cardinal Point"> Jacksonville - Cardinal Point</label>
+      <label><input type="checkbox" name="location" value="Jacksonville - Fort Caroline"> Jacksonville - Fort Caroline</label>
+      <label><input type="checkbox" name="location" value="Kissimmee"> Kissimmee</label>
+      <label><input type="checkbox" name="location" value="Lady Lake"> Lady Lake</label>
+      <label><input type="checkbox" name="location" value="Lakeland"> Lakeland</label>
+      <label><input type="checkbox" name="location" value="Lutz"> Lutz</label>
+      <label><input type="checkbox" name="location" value="Melbourne"> Melbourne</label>
+      <label><input type="checkbox" name="location" value="Ocala"> Ocala</label>
+      <label><input type="checkbox" name="location" value="Orlando"> Orlando</label>
+      <label><input type="checkbox" name="location" value="Oviedo"> Oviedo</label>
+      <label><input type="checkbox" name="location" value="Port Charlotte"> Port Charlotte</label>
+      <label><input type="checkbox" name="location" value="Port Saint Lucie"> Port Saint Lucie</label>
+      <label><input type="checkbox" name="location" value="Port St John"> Port St John</label>
+      <label><input type="checkbox" name="location" value="Sarasota"> Sarasota</label>
+      <label><input type="checkbox" name="location" value="Tallahassee"> Tallahassee</label>
+      <label><input type="checkbox" name="location" value="Tampa"> Tampa</label>
+      <label><input type="checkbox" name="location" value="The Villages"> The Villages</label>
+      <label><input type="checkbox" name="location" value="West Palm Beach"> West Palm Beach</label>
+      <label><input type="checkbox" name="location" value="Winter Garden"> Winter Garden</label>
+    </div>
+  </div>
+
+  <!-- Other dropdowns & search (keep previous ones same) -->
+  <!-- Type of Care Dropdown -->
+  <div class="dropdown">
+    <div class="dropdown-toggle">Type of Care</div>
+    <div class="dropdown-content">
+      <label><input type="checkbox" name="care" value="medication-management"> Medication Management</label>
+      <label><input type="checkbox" name="care" value="neuropsychological-testing"> Neuropsychological Testing</label>
+      <label><input type="checkbox" name="care" value="presurgical-preprocedural"> Presurgical/Preprocedural Evaluation</label>
+      <label><input type="checkbox" name="care" value="psychotherapy-counseling"> Psychotherapy/Counseling</label>
+    </div>
+  </div>
+
+  <div class="dropdown">
+  <div class="dropdown-toggle">Reason for Visit</div>
+  <div class="dropdown-content">
+    <label><input type="checkbox" name="reason" value="general-conditions"> General Conditions</label>
+    <label><input type="checkbox" name="reason" value="adhd"> ADHD</label>
+    <label><input type="checkbox" name="reason" value="agoraphobia"> Agoraphobia</label>
+    <label><input type="checkbox" name="reason" value="anxiety"> Anxiety</label>
+    <label><input type="checkbox" name="reason" value="behavioral-dementia"> Behavioral and Psychological Symptoms Associated with Dementia</label>
+    <label><input type="checkbox" name="reason" value="bipolar"> Bipolar Disorders</label>
+    <label><input type="checkbox" name="reason" value="depression"> Depression</label>
+    <label><input type="checkbox" name="reason" value="mental-capacity"> Evaluation for Mental Capacity</label>
+    <label><input type="checkbox" name="reason" value="exposure-therapy"> Exposure Therapy</label>
+    <label><input type="checkbox" name="reason" value="insomnia"> Insomnia</label>
+    <label><input type="checkbox" name="reason" value="memory-problems"> Memory Problems (Dementia)</label>
+    <label><input type="checkbox" name="reason" value="ocd"> OCD</label>
+    <label><input type="checkbox" name="reason" value="presurgical-preprocedural"> Pre-surgical/Preprocedural Evaluation</label>
+    <label><input type="checkbox" name="reason" value="ptsd"> PTSD</label>
+    <label><input type="checkbox" name="reason" value="response-prevention"> Response prevention treatment</label>
+    <label><input type="checkbox" name="reason" value="schizoaffective"> Schizoaffective Disorder</label>
+    <label><input type="checkbox" name="reason" value="schizophrenia"> Schizophrenia</label>
+    <label><input type="checkbox" name="reason" value="substance-abuse"> Substance Abuse</label>
+  </div>
+</div>
+
+  <!-- Language Dropdown -->
+<div class="dropdown">
+  <div class="dropdown-toggle">Language</div>
+  <div class="dropdown-content">
+    <label><input type="checkbox" name="language" value="austronesian"> Austronesian</label>
+    <label><input type="checkbox" name="language" value="bosnian"> Bosnian</label>
+    <label><input type="checkbox" name="language" value="chinese-mandarin"> Chinese Mandarin</label>
+    <label><input type="checkbox" name="language" value="creole"> Creole</label>
+    <label><input type="checkbox" name="language" value="english"> English</label>
+    <label><input type="checkbox" name="language" value="farsi"> Farsi</label>
+    <label><input type="checkbox" name="language" value="french"> French</label>
+    <label><input type="checkbox" name="language" value="german"> German</label>
+    <label><input type="checkbox" name="language" value="gujrati"> Gujrati</label>
+    <label><input type="checkbox" name="language" value="haitian"> Haitian</label>
+    <label><input type="checkbox" name="language" value="hebrew"> Hebrew</label>
+    <label><input type="checkbox" name="language" value="hindi"> Hindi</label>
+    <label><input type="checkbox" name="language" value="polish"> Polish</label>
+    <label><input type="checkbox" name="language" value="portuguese"> Portuguese</label>
+    <label><input type="checkbox" name="language" value="russian"> Russian</label>
+    <label><input type="checkbox" name="language" value="slavic-languages"> Slavic languages</label>
+    <label><input type="checkbox" name="language" value="spanish"> Spanish</label>
+    <label><input type="checkbox" name="language" value="tagalog"> Tagalog</label>
+  </div>
+</div>
+
+  <!-- Age Dropdown -->
+<div class="dropdown">
+  <div class="dropdown-toggle">Age</div>
+  <div class="dropdown-content">
+    <label><input type="checkbox" name="age" value="child"> Children 3-4</label>
+    <label><input type="checkbox" name="age" value="child"> Children 5-7</label>
+    <label><input type="checkbox" name="age" value="child"> Children 8-11</label>
+    <label><input type="checkbox" name="age" value="adolescent"> Adolescents 12-17</label>
+    <label><input type="checkbox" name="age" value="adult"> Adults 18-64</label>
+    <label><input type="checkbox" name="age" value="geriatric"> Geriatric 65+</label>
+  </div>
+</div>
+
+
+  <div class="dropdown">
+  <div class="dropdown-toggle">Insurance</div>
+  <div class="dropdown-content">
+    <label><input type="checkbox" name="insurance" value="aetna"> Aetna</label>
+    <label><input type="checkbox" name="insurance" value="cigna"> Cigna</label>
+    <label><input type="checkbox" name="insurance" value="bcbs"> Blue Cross Blue Shield (BCBS)</label>
+    <label><input type="checkbox" name="insurance" value="humana"> Humana</label>
+    <label><input type="checkbox" name="insurance" value="unitedhealthcare"> UnitedHealthcare</label>
+    <label><input type="checkbox" name="insurance" value="molina"> Molina Healthcare</label>
+    <label><input type="checkbox" name="insurance" value="anthem"> Anthem</label>
+    <label><input type="checkbox" name="insurance" value="truhealth"> TruHealth</label>
+  </div>
+</div>
+
+
+  <div class="dropdown">
+  <div class="dropdown-toggle">Therapy Modality</div>
+  <div class="dropdown-content">
+    <label><input type="checkbox" name="modality" value="cbt"> CBT (Cognitive Behavioral Therapy)</label>
+    <label><input type="checkbox" name="modality" value="dbt"> DBT (Dialectical Behavior Therapy)</label>
+    <label><input type="checkbox" name="modality" value="interpersonal"> Interpersonal Psychotherapy</label>
+    <label><input type="checkbox" name="modality" value="psychodynamic"> Psychodynamic Psychotherapy</label>
+    <label><input type="checkbox" name="modality" value="solution-focused"> Solution-Focused Psychotherapy</label>
+    <label><input type="checkbox" name="modality" value="supportive"> Supportive Psychotherapy</label>
+    <label><input type="checkbox" name="modality" value="family-therapy"> Family Therapy</label>
+  </div>
+</div>
+
+
+  <div class="search-box">
+    🔍 <input type="text" id="search" placeholder="Provider Name">
+  </div>
+</div>
+
+<div class="container">
+  <div id="list"></div>
+  <div id="nores" class="no-results hidden">🚫 No providers match the filters.</div>
+</div>
+
+<script>
+// Sample providers array (use 40 items in real case)
+const providers = [
+  {
+    name:"Adil A. Mohammed, M.D.", 
+    specialty:"General Psychiatry", 
+    rating:5, 
+    reviews:12, 
+    photo:"https://hupcfl.com/wp-content/uploads/2025/06/Adil-Mohammed-M.D.jpg", 
+    bio:"Board-certified psychiatrist.", 
+    location:["Orlando"], 
+    care:["psychiatry","medication-management"], 
+    reason:["depression"], 
+    language:["english","spanish"], 
+    age:["adult"], 
+    insurance:["cigna"], 
+    modality:["dbt"], 
+    availability:["Tele/Video Visit: TUE"]
+  },
+
+
+  {
+    name:"Aaron E. Carter, Psy.D.", 
+    specialty:"Child & Adult Psychologist", 
+    rating:5, 
+    reviews:5, 
+    photo:"https://hupcfl.com/wp-content/uploads/2025/05/Aaron-Carter-Psy.D.jpg", 
+    bio:"Specializes in child and adult therapy.", 
+    location:["Miami"], 
+    care:["therapy","psychotherapy-counseling"], 
+    reason:["anxiety"], 
+    language:["english"], 
+    age:["adult","child"], 
+    insurance:["aetna"], 
+    modality:["cbt"], 
+    availability:["Hallandale Beach: MON","Tele/Video Visit: WED, FRI"]},
+  {
+    name:"John D. Smith, M.D.", 
+    specialty:"Adult Psychiatry", 
+    rating:4, reviews:30, 
+    photo:"https://hupcfl.com/wp-content/uploads/2024/06/John-Yound-MD.jpg",
+    bio:"Expert in adult mental health.", 
+    location:["Tampa"], 
+    care:["psychiatry","psychotherapy-counseling"], 
+    reason:["anxiety"], 
+    language:["english"], 
+    age:["adult"], 
+    insurance:["aetna"], 
+    modality:["cbt"], 
+    availability:["Tele/Video Visit: THU"]},
+
+  {
+    name:"Emily R. Johnson, Ph.D.", 
+    specialty:"Clinical Psychologist", 
+    rating:5, 
+    reviews:20, 
+    photo:"https://hupcfl.com/wp-content/uploads/2025/04/Frances-Bernasko-APRN.jpg", 
+    bio:"Focus on anxiety and depression.", 
+    location:["Orlando"], 
+    care:["therapy","psychotherapy-counseling"], 
+    reason:["depression"], 
+    language:["english"], 
+    age:["adult"], 
+    insurance:["cigna"], 
+    modality:["dbt"], 
+    availability:["Tele/Video Visit: MON, WED"]},
+
+  {
+    name:"Michael T. Davis, M.D.", 
+    specialty:"Adolescent Psychiatry", 
+    rating:4, 
+    reviews:18, 
+    photo:"https://hupcfl.com/wp-content/uploads/2023/07/antony.jpg", 
+    bio:"Specialist in adolescent mental health.", 
+    location:["Miami"],
+    care:["psychiatry","medication-management"], 
+    reason:["anxiety"], 
+    language:["english","spanish"], 
+    age:["child"], 
+    insurance:["aetna"], 
+    modality:["cbt"], 
+    availability:["Tele/Video Visit: FRI"]},
+
+  {
+    name:"Sarah L. Williams, LCSW", 
+    specialty:"Therapist", 
+    rating:5, 
+    reviews:25, 
+    photo:"https://hupcfl.com/wp-content/uploads/2024/09/Stacy.jpg", 
+    bio:"Licensed social worker providing therapy.", 
+    location:["Orlando"], 
+    care:["therapy","psychotherapy-counseling"], 
+    reason:["anxiety","depression"], 
+    language:["english"], 
+    age:["adult"], 
+    insurance:["cigna"], 
+    modality:["dbt"], 
+    availability:["Tele/Video Visit: TUE, THU"]},
+
+  {
+    name:"David H. Brown, M.D.", 
+    specialty:"Mood Disorders", 
+    rating:4, 
+    reviews:15, 
+    photo:"https://hupcfl.com/wp-content/uploads/2023/07/antony.jpg", 
+    bio:"Psychiatrist focusing on mood disorders.", 
+    location:["Tampa"], 
+    care:["psychiatry","medication-management"], 
+    reason:["depression"], 
+    language:["english"], 
+    age:["adult"], 
+    insurance:["aetna"], 
+    modality:["cbt"], 
+    availability:["Tele/Video Visit: WED"]},
+
+  {
+    name:"Laura M. Martinez, Ph.D.", 
+    specialty:"CBT Therapist", 
+    rating:5, 
+    reviews:10, 
+    photo:"https://hupcfl.com/wp-content/uploads/2025/06/Adil-Mohammed-M.D.jpg", 
+    bio:"Focus on cognitive-behavioral therapy.", 
+    location:["Miami"], 
+    care:["therapy","psychotherapy-counseling"], 
+    reason:["anxiety"], 
+    language:["english","spanish"], 
+    age:["adult"], 
+    insurance:["cigna"], 
+    modality:["cbt"], 
+    availability:["Tele/Video Visit: MON"]},
+  {
+    name:"James P. Wilson, M.D.", 
+    specialty:"Trauma & PTSD", 
+    rating:5, 
+    reviews:22, 
+    photo:"https://hupcfl.com/wp-content/uploads/2025/06/Adil-Mohammed-M.D.jpg", 
+    bio:"Expert in trauma and PTSD.", 
+    location:["Orlando"], 
+    care:["psychiatry","psychotherapy-counseling"], 
+    reason:["depression"], 
+    language:["english"], 
+    age:["adult"], 
+    insurance:["aetna"], 
+    modality:["dbt"], 
+    availability:["Tele/Video Visit: FRI"]},
+
+  {
+    name:"Olivia K. Taylor, LCSW", 
+    specialty:"Family Therapy", 
+    rating:5, 
+    reviews:16, 
+    photo:"https://hupcfl.com/wp-content/uploads/2023/07/antony.jpg", 
+    bio:"Provides family therapy.", 
+    location:["Tampa"], 
+    care:["therapy","psychotherapy-counseling"], 
+    reason:["anxiety"], 
+    language:["english"], 
+    age:["adult"], 
+    insurance:["cigna"], 
+    modality:["dbt"], 
+    availability:["Tele/Video Visit: WED"]},
+
+  // 30 more providers
+  {
+    name:"William A. Lee, M.D.", 
+    specialty:"Psychiatry & Medication Management", 
+    rating:4, 
+    reviews:19, 
+    photo:"https://hupcfl.com/wp-content/uploads/2025/06/Adil-Mohammed-M.D.jpg", 
+    bio:"Experienced in adult psychiatry.", 
+    location:["Orlando"], 
+    care:["psychiatry","medication-management"], 
+    reason:["depression"], 
+    language:["english"], 
+    age:["adult"], 
+    insurance:["aetna"], 
+    modality:["cbt"], 
+    availability:["Tele/Video Visit: MON"]},
+
+  {
+    name:"Sophia M. Gonzalez, Psy.D.", 
+    specialty:"Neuropsychologist", 
+    rating:5, 
+    reviews:14, 
+    photo:"https://hupcfl.com/wp-content/uploads/2023/07/antony.jpg", 
+    bio:"Specializes in neuropsychological testing.", 
+    location:["Miami"], 
+    care:["therapy","neuropsychological-testing"], 
+    reason:["anxiety"], 
+    language:["english","spanish"], 
+    age:["adult"], 
+    insurance:["cigna"], 
+    modality:["dbt"], 
+    availability:["Tele/Video Visit: WED"]},
+
+  {
+    name:"Christopher J. Moore, M.D.", 
+    specialty:"Preprocedural Evaluation", 
+    rating:4, 
+    reviews:17, 
+    photo:"https://hupcfl.com/wp-content/uploads/2023/07/antony.jpg", 
+    bio:"Expert in presurgical/preprocedural assessments.", 
+    location:["Tampa"], 
+    care:["psychiatry","presurgical-preprocedural"], 
+    reason:["depression"], 
+    language:["english"], 
+    age:["adult"], 
+    insurance:["aetna"], 
+    modality:["cbt"], 
+    availability:["Tele/Video Visit: THU"]},
+
+  {
+    name:"Isabella K. Anderson, Ph.D.", 
+    specialty:"Therapist & Counselor", 
+    rating:5, 
+    reviews:21, 
+    photo:"https://hupcfl.com/wp-content/uploads/2025/06/Adil-Mohammed-M.D.jpg",
+    bio:"Provides psychotherapy and counseling.", 
+    location:["Orlando"], 
+    care:["therapy","psychotherapy-counseling"], 
+    reason:["anxiety"], 
+    language:["english"], 
+    age:["adult","child"], 
+    insurance:["cigna"], 
+    modality:["dbt"], 
+    availability:["Tele/Video Visit: MON, FRI"]},
+
+  {
+    name:"Daniel R. Martinez, M.D.", 
+    specialty:"Child Psychiatry", 
+    rating:5, 
+    reviews:12, 
+    photo:"https://hupcfl.com/wp-content/uploads/2025/06/Adil-Mohammed-M.D.jpg", 
+    bio:"Specialist in child mental health.", 
+    location:["Miami"], 
+    care:["psychiatry","psychotherapy-counseling"], 
+    reason:["anxiety"], 
+    language:["english","spanish"], 
+    age:["child"], 
+    insurance:["aetna"], 
+    modality:["cbt"], 
+    availability:["Tele/Video Visit: TUE"]},
+
+  {
+    name:"Mia L. Robinson, Psy.D.", 
+    specialty:"Clinical Psychologist", 
+    rating:4, 
+    reviews:15,
+    photo:"https://hupcfl.com/wp-content/uploads/2023/07/antony.jpg", 
+    bio:"Focus on therapy for adults.", 
+    location:["Orlando"], 
+    care:["therapy","psychotherapy-counseling"], 
+    reason:["depression"], 
+    language:["english"], 
+    age:["adult"],
+    insurance:["cigna"], 
+    modality:["dbt"], 
+    availability:["Tele/Video Visit: WED"]},
+
+  {
+    name:"Alexander S. Clark, M.D.", 
+    specialty:"Psychiatry", 
+    rating:4, 
+    reviews:20, 
+    photo:"https://hupcfl.com/wp-content/uploads/2023/07/antony.jpg", 
+    bio:"Adult psychiatry specialist.", 
+    location:["Tampa"], 
+    care:["psychiatry","medication-management"], 
+    reason:["anxiety"],
+    language:["english"], 
+    age:["adult"], 
+    insurance:["aetna"], 
+    modality:["cbt"], 
+    availability:["Tele/Video Visit: FRI"]},
+
+  {
+    name:"Charlotte R. Lewis, Ph.D.", 
+    specialty:"Therapist", 
+    rating:5, 
+    reviews:18, 
+    photo:"https://hupcfl.com/wp-content/uploads/2025/04/Frances-Bernasko-APRN.jpg", 
+    bio:"Provides CBT and counseling.", 
+    location:["Miami"], 
+    care:["therapy","psychotherapy-counseling"], 
+    reason:["depression"], 
+    language:["english","spanish"], 
+    age:["adult"], 
+    insurance:["cigna"], 
+    modality:["cbt"],
+    availability:["Tele/Video Visit: MON"]},
+
+  {
+    name:"Walker, M.D.", 
+    specialty:"Adult Psychiatry", 
+    rating:5, 
+    reviews:23, 
+    photo:"https://hupcfl.com/wp-content/uploads/2025/05/Aaron-Carter-Psy.D.jpg", 
+    bio:"Board-certified psychiatrist.", 
+    location:["Orlando"], 
+    care:["psychiatry","medication-management"], 
+    reason:["depression"], 
+    language:["english"], 
+    age:["adult"], 
+    insurance:["aetna"], 
+    modality:["dbt"], 
+    availability:["Tele/Video Visit: TUE"]},
+
+  {
+    name:"Amelia K. Young, LCSW", 
+    specialty:"Therapist & Counselor", 
+    rating:5, 
+    reviews:16, 
+    photo:"https://hupcfl.com/wp-content/uploads/2023/07/antony.jpg", 
+    bio:"Family therapy and counseling.", 
+    location:["Tampa"], 
+    care:["therapy","psychotherapy-counseling"], 
+    reason:["anxiety"], 
+    language:["english"], 
+    age:["adult"], 
+    insurance:["cigna"], 
+    modality:["dbt"], 
+    availability:["Tele/Video Visit: WED"]},
+
+  // Continue similarly until 40 providers...
+];
+
+
+// Render profiles
+const $list=document.getElementById('list');
+const $nores=document.getElementById('nores');
+
+function makeProfile(p){
+  const el=document.createElement('div');
+  el.className='profile-card';
+  el.innerHTML=`
+  <div class="profile-left">
+    <img src="${p.photo}" alt="${p.name}">
+    <h3>${p.name}</h3>
+    <div class="specialty">${p.specialty}</div>
+    <div class="rating">⭐ ${p.rating} (${p.reviews})</div>
+  </div>
+  <div class="profile-right">
+    <p>${p.bio}</p>
+    <div class="tags">${p.availability.map(a=>`<span>${a}</span>`).join('')}</div>
+    <div class="actions">
+      <button>Book Appointment</button>
+      <button class="secondary">View Bio</button>
+    </div>
+  </div>`;
+  return el;
+}
+
+function render(list){
+  $list.innerHTML='';
+  if(list.length===0){$nores.classList.remove('hidden');}
+  else{$nores.classList.add('hidden');}
+  list.forEach((p,i)=>{
+    const card=makeProfile(p);
+    card.style.animationDelay=(i*0.05)+'s';
+    $list.appendChild(card);
+  });
+}
+
+render(providers);
+
+// Filtering
+function getCheckedValues(name){
+  return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(i=>i.value);
+}
+
+function applyFilters(){
+  const locs=getCheckedValues('location');
+  const cares=getCheckedValues('care');
+  const reasons=getCheckedValues('reason');
+  const langs=getCheckedValues('language');
+  const ages=getCheckedValues('age');
+  const ins=getCheckedValues('insurance');
+  const mods=getCheckedValues('modality');
+  const q=document.getElementById('search').value.trim().toLowerCase();
+
+  const filtered=providers.filter(p=>{
+    if(locs.length && !locs.some(v=>p.location.includes(v))) return false;
+    if(cares.length && !cares.some(c=>p.care.includes(c))) return false;
+    if(reasons.length && !reasons.some(r=>p.reason.includes(r))) return false;
+    if(langs.length && !langs.some(l=>p.language.includes(l))) return false;
+    if(ages.length && !ages.some(a=>p.age.includes(a))) return false;
+    if(ins.length && !ins.some(x=>p.insurance.includes(x))) return false;
+    if(mods.length && !mods.some(m=>p.modality.includes(m))) return false;
+    if(q && !p.name.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  render(filtered);
+}
+
+document.querySelectorAll('input[type=checkbox]').forEach(el=>el.addEventListener('change',applyFilters));
+document.getElementById('search').addEventListener('input',applyFilters);
+</script>
+</body>
+</html>
